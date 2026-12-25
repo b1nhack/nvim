@@ -3,15 +3,14 @@ return {
     "folke/lazydev.nvim",
     ft = "lua", -- only load on lua files
 
-    ---@module 'lazydev'
+    -- lazydev: lazydev
     ---@type lazydev.Config
     opts = {
       library = {
-        -- See the configuration section for more details
-        -- Load luvit types when the `vim.uv` word is found
-        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+        -- Load nvim-lspconfig's generated types for `lspconfig.settings.*` annotations.
+        { path = "nvim-lspconfig/lua/lspconfig/types/lsp", words = { "lspconfig%.settings%." } },
         { path = "wezterm-types", mods = { "wezterm" } },
-        "mini.icons",
+        { path = "mini.icons", words = { "MiniIcons" } },
       },
     },
   },
@@ -21,7 +20,7 @@ return {
       opts.sources = opts.sources or {}
       table.insert(opts.sources, {
         name = "lazydev",
-        group_index = 0, -- set group index to 0 to skip loading LuaLS completions
+        group_index = 0, -- set group index to 0 to skip loading LSP completions
       })
     end,
   },
