@@ -1,0 +1,22 @@
+[syntax]
+level = "LuaJIT"
+
+[indent]
+width = 2
+
+[layout]
+max_line_width = 100
+prefer_chain_break_on_statement_tail = true
+prefer_binary_chain_operand_per_line = true
+
+[output]
+trailing_comma = "Multiline"
+quote_style = "Double"
+single_arg_call_parens = "Always"
+simple_lambda_single_line = "Always"
+
+[spacing]
+space_before_lambda_func_paren = false
+
+[comments]
+align_line_comments = false

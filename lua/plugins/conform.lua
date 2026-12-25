@@ -57,7 +57,7 @@ return {
       c = { 'clang-format' },
       json = { 'prettier' },
       jsonc = { 'prettier' },
-      lua = { 'stylua' },
+      lua = { 'luafmt' },
       python = { 'black' },
       rust = { 'rustfmt' },
       sh = { 'shfmt' },

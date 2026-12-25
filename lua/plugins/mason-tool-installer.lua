@@ -7,7 +7,6 @@ return {
     ensure_installed = {
       -- LSP
       'clangd',
-      'lua-language-server',
       'python-lsp-server',
 
       -- Formatter
@@ -15,7 +14,6 @@ return {
       'clang-format',
       'prettier',
       'shfmt',
-      'stylua',
     },
 
     debounce_hours = 24,
