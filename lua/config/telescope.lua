@@ -1,11 +1,9 @@
 local M = {}
 
-local builtin = function()
-  return require('telescope.builtin')
-end
+local builtin = function() return require("telescope.builtin") end
 
 function M.project_files()
-  if vim.fs.root(0, '.git') then
+  if vim.fs.root(0, ".git") then
     builtin().git_files()
   else
     builtin().find_files()
@@ -14,7 +12,7 @@ end
 
 function M.live_grep_from_project_git_root()
   local opts = {}
-  local root = vim.fs.root(0, '.git')
+  local root = vim.fs.root(0, ".git")
   if root then
     opts.cwd = root
   end

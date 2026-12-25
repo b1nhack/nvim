@@ -1,45 +1,52 @@
-vim.api.nvim_create_user_command('FormatDisable', function(args)
-  if args.bang then
-    -- FormatDisable! will disable formatting just for this buffer
-    vim.b.disable_autoformat = true
-  else
-    vim.g.disable_autoformat = true
-  end
-end, {
-  desc = 'Disable autoformat-on-save',
-  bang = true,
-})
-vim.api.nvim_create_user_command('FormatEnable', function()
-  vim.b.disable_autoformat = false
-  vim.g.disable_autoformat = false
-end, {
-  desc = 'Re-enable autoformat-on-save',
-})
+vim.api.nvim_create_user_command(
+  "FormatDisable",
+  function(args)
+    if args.bang then
+      -- FormatDisable! will disable formatting just for this buffer
+      vim.b.disable_autoformat = true
+    else
+      vim.g.disable_autoformat = true
+    end
+  end,
+  {
+    desc = "Disable autoformat-on-save",
+    bang = true,
+  }
+)
+vim.api.nvim_create_user_command(
+  "FormatEnable",
+  function()
+    vim.b.disable_autoformat = false
+    vim.g.disable_autoformat = false
+  end,
+  {
+    desc = "Re-enable autoformat-on-save",
+  }
+)
 
 return {
-  'stevearc/conform.nvim',
-  event = 'BufWritePre',
-  cmd = 'ConformInfo',
+  "stevearc/conform.nvim",
+  event = "BufWritePre",
+  cmd = "ConformInfo",
   -- https://github.com/stevearc/conform.nvim/blob/master/doc/recipes.md#leave-visual-mode-after-range-format
   keys = {
     {
-      '<Leader>f',
+      "<Leader>f",
       function()
-        require('conform').format({ async = true }, function(err)
+        require("conform").format({ async = true }, function(err)
           if not err then
-            local mode = vim.api.nvim_get_mode().mode
-            if vim.startswith(string.lower(mode), 'v') then
+            local mode = vim.api.nvim_get_mode()
+              .mode
+            if vim.startswith(string.lower(mode), "v") then
               vim.api.nvim_feedkeys(
-                vim.api.nvim_replace_termcodes('<Esc>', true, false, true),
-                'n',
-                true
+                vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", true
               )
             end
           end
         end)
       end,
-      mode = { 'n', 'x' },
-      desc = 'Format buffer',
+      mode = { "n", "x" },
+      desc = "Format buffer",
     },
   },
 
@@ -54,26 +61,26 @@ return {
   opts = {
     -- Define your formatters
     formatters_by_ft = {
-      c = { 'clang-format' },
-      json = { 'prettier' },
-      jsonc = { 'prettier' },
-      lua = { 'luafmt' },
-      python = { 'black' },
-      rust = { 'rustfmt' },
-      sh = { 'shfmt' },
-      zsh = { 'shfmt' },
+      c = { "clang-format" },
+      json = { "prettier" },
+      jsonc = { "prettier" },
+      lua = { "luafmt" },
+      python = { "black" },
+      rust = { "rustfmt" },
+      sh = { "shfmt" },
+      zsh = { "shfmt" },
     },
 
     -- Set default options
     default_format_opts = {
-      lsp_format = 'fallback',
+      lsp_format = "fallback",
       undojoin = true,
     },
 
     -- Set up format-on-save
     format_on_save = function(bufnr)
       -- Disable autoformat on certain filetypes
-      local ignore_filetypes = { 'c' }
+      local ignore_filetypes = { "c" }
       if vim.tbl_contains(ignore_filetypes, vim.bo[bufnr].filetype) then
         return
       end
@@ -82,7 +89,7 @@ return {
       if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
         return
       end
-      return { timeout_ms = 1000, lsp_format = 'fallback' }
+      return { timeout_ms = 1000, lsp_format = "fallback" }
     end,
   },
 }

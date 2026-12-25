@@ -1,28 +1,24 @@
 local function diff_source()
   local gitsigns = vim.b.gitsigns_status_dict
   if gitsigns then
-    return {
-      added = gitsigns.added,
-      modified = gitsigns.changed,
-      removed = gitsigns.removed,
-    }
+    return { added = gitsigns.added, modified = gitsigns.changed, removed = gitsigns.removed }
   end
 end
 
 return {
-  'nvim-lualine/lualine.nvim',
-  event = 'VeryLazy',
+  "nvim-lualine/lualine.nvim",
+  event = "VeryLazy",
 
   opts = {
     options = {
-      theme = 'tokyonight',
-      component_separators = { left = '', right = '' },
-      section_separators = { left = '', right = '' },
+      theme = "tokyonight",
+      component_separators = { left = "", right = "" },
+      section_separators = { left = "", right = "" },
       always_show_tabline = false,
       globalstatus = true,
       disabled_filetypes = {
         statusline = {
-          'checkhealth',
+          "checkhealth",
         },
       },
     },
@@ -30,78 +26,76 @@ return {
     sections = {
       lualine_a = {
         {
-          function()
-            return [[ ]]
-          end,
+          function() return [[ ]] end,
 
-          separator = { left = '', right = '' },
+          separator = { left = "", right = "" },
           padding = { left = 1, right = 0 },
         },
 
-        'mode',
+        "mode",
       },
 
       lualine_b = {
         {
-          'b:gitsigns_head',
-          icon = '',
+          "b:gitsigns_head",
+          icon = "",
         },
         {
-          'diff',
-          symbols = { added = ' ', modified = ' ', removed = ' ' },
+          "diff",
+          symbols = { added = " ", modified = " ", removed = " " },
           source = diff_source,
         },
         {
-          'diagnostics',
+          "diagnostics",
 
           -- Table of diagnostic sources, available sources are:
           --   "nvim_lsp", "nvim_diagnostic", "nvim_workspace_diagnostic", "coc", "ale", "vim_lsp".
           -- or a function that returns a table as such:
           --   { error=error_cnt, warn=warn_cnt, info=info_cnt, hint=hint_cnt }
-          sources = { 'nvim_diagnostic' },
+          sources = { "nvim_diagnostic" },
 
-          symbols = { error = ' ', warn = ' ', info = ' ', hint = '󰌶 ' },
+          symbols = { error = " ", warn = " ", info = " ", hint = "󰌶 " },
         },
       },
 
       lualine_x = {
         {
-          require('lazy.status').updates,
-          cond = require('lazy.status').has_updates,
-          color = { fg = '#ff9e64' },
+          require("lazy.status").updates,
+          cond = require("lazy.status").has_updates,
+          color = { fg = "#ff9e64" },
         },
-        'encoding',
+        "encoding",
         {
-          'fileformat',
+          "fileformat",
           symbols = {
-            unix = 'LF',
-            dos = 'CRLF',
-            mac = 'CR',
+            unix = "LF",
+            dos = "CRLF",
+            mac = "CR",
           },
         },
-        'filetype',
+        "filetype",
       },
 
       lualine_z = {
         {
-          'location',
-          separator = { left = '', right = '' },
+          "location",
+          separator = { left = "", right = "" },
           padding = { left = 1, right = 0 },
         },
         {
-          'datetime',
+          "datetime",
           -- options: default, us, uk, iso, or your own format string ("%H:%M", etc..)
-          style = ' %H:%M',
-          separator = { left = '', right = '' },
+          style = " %H:%M",
+          separator = { left = "", right = "" },
         },
       },
     },
 
     extensions = {
-      'lazy',
-      'man',
-      'oil',
-      'quickfix',
+      "lazy",
+      "man",
+      "oil",
+      "quickfix",
     },
   },
 }

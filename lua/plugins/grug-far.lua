@@ -1,49 +1,47 @@
 return {
-  'MagicDuck/grug-far.nvim',
+  "MagicDuck/grug-far.nvim",
   cmd = {
-    'GrugFar',
+    "GrugFar",
   },
   keys = {
     {
-      '<Leader>s',
-      function()
-        require('grug-far').open()
-      end,
-      mode = 'n',
+      "<Leader>s",
+      function() require("grug-far").open() end,
+      mode = "n",
     },
     {
-      '<Leader>s',
+      "<Leader>s",
       function()
-        require('grug-far').open({
+        require("grug-far").open({
           prefills = {
-            search = vim.fn.expand('<cword>'),
+            search = vim.fn.expand("<cword>"),
           },
         })
       end,
-      mode = 'x',
+      mode = "x",
     },
     {
-      '<Leader>S',
+      "<Leader>S",
       function()
-        require('grug-far').open({
+        require("grug-far").open({
           prefills = {
-            paths = vim.fn.expand('%'),
+            paths = vim.fn.expand("%"),
           },
         })
       end,
-      mode = 'n',
+      mode = "n",
     },
     {
-      '<Leader>S',
+      "<Leader>S",
       function()
-        require('grug-far').open({
+        require("grug-far").open({
           prefills = {
-            search = vim.fn.expand('<cword>'),
-            paths = vim.fn.expand('%'),
+            search = vim.fn.expand("<cword>"),
+            paths = vim.fn.expand("%"),
           },
         })
       end,
-      mode = 'x',
+      mode = "x",
     },
   },
 
@@ -53,7 +51,7 @@ return {
     minSearchChars = 3,
     normalModeSearch = true,
     maxWorkers = 9,
-    windowCreationCommand = 'tabnew',
+    windowCreationCommand = "tabnew",
     wrap = false,
     transient = true,
   },

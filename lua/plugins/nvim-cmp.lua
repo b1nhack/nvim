@@ -1,23 +1,23 @@
 return {
-  'hrsh7th/nvim-cmp',
+  "hrsh7th/nvim-cmp",
 
   dependencies = {
-    'hrsh7th/cmp-nvim-lsp',
-    'LuaSnip',
-    'saadparwaiz1/cmp_luasnip',
-    'hrsh7th/cmp-buffer',
-    'hrsh7th/cmp-cmdline',
+    "hrsh7th/cmp-nvim-lsp",
+    "LuaSnip",
+    "saadparwaiz1/cmp_luasnip",
+    "hrsh7th/cmp-buffer",
+    "hrsh7th/cmp-cmdline",
     {
-      name = 'cmp-async-path',
-      url = 'https://codeberg.org/FelipeLema/cmp-async-path',
+      name = "cmp-async-path",
+      url = "https://codeberg.org/FelipeLema/cmp-async-path",
     },
-    'mini.icons',
+    "mini.icons",
   },
-  event = { 'InsertEnter', 'CmdlineEnter' },
+  event = { "InsertEnter", "CmdlineEnter" },
 
   config = function(_, opts)
-    local cmp = require('cmp')
-    local luasnip = require('luasnip')
+    local cmp = require("cmp")
+    local luasnip = require("luasnip")
 
     local other_mapping = {
       ['<C-u>'] = cmp.mapping(function(fallback)
@@ -26,21 +26,21 @@ return {
         else
           fallback()
         end
-      end, { 'c' }),
+      end, { "c" }),
       ['<C-e>'] = cmp.mapping(function(fallback)
         if cmp.visible() then
           cmp.select_next_item()
         else
           fallback()
         end
-      end, { 'c' }),
+      end, { "c" }),
       ['<C-k>'] = cmp.mapping(function(fallback)
         if cmp.visible() then
           cmp.abort()
         else
           fallback()
         end
-      end, { 'c' }),
+      end, { "c" }),
     }
 
     local cmdline = {
@@ -49,20 +49,20 @@ return {
       },
       mapping = other_mapping,
       sources = cmp.config.sources({
-        { name = 'async_path' },
-      }, {
-        { name = 'cmdline' },
-      }),
+        { name = "async_path" },
+      },
+        {
+          { name = "cmdline" },
+        }),
       matching = { disallow_symbol_nonprefix_matching = false },
 
       -- https://github.com/hrsh7th/nvim-cmp/wiki/Advanced-techniques#disabling-cmdline-completion-for-certain-commands-such-as-increname
       enabled = function()
         -- Set of commands where cmp will be disabled
-        local disabled = {
-          IncRename = true,
-        }
+        local disabled = { IncRename = true }
         -- Get first word of cmdline
-        local cmd = vim.fn.getcmdline():match('%S+')
+        local cmd = vim.fn.getcmdline()
+          :match("%S+")
         -- Return true if cmd isn't disabled
         -- else call/return cmp.close(), which returns false
         return not disabled[cmd] or cmp.close()
@@ -72,26 +72,30 @@ return {
     cmp.setup({
       preselect = cmp.PreselectMode.None,
 
-      sources = cmp.config.sources(opts.sources, {
-        { name = 'async_path' },
-        { name = 'luasnip' },
-        { name = 'nvim_lsp' },
-      }, {
+      sources = cmp.config.sources(
+        opts.sources,
         {
-          name = 'buffer',
-          option = {
-            -- https://github.com/hrsh7th/cmp-buffer?tab=readme-ov-file#performance-on-large-text-files
-            get_bufnrs = function()
-              local buf = vim.api.nvim_get_current_buf()
-              local byte_size = vim.api.nvim_buf_get_offset(buf, vim.api.nvim_buf_line_count(buf))
-              if byte_size > 1024 * 1024 then -- 1 Megabyte max
-                return {}
-              end
-              return { buf }
-            end,
-          },
+          { name = "async_path" },
+          { name = "luasnip" },
+          { name = "nvim_lsp" },
         },
-      }),
+        {
+          {
+            name = "buffer",
+            option = {
+              -- https://github.com/hrsh7th/cmp-buffer?tab=readme-ov-file#performance-on-large-text-files
+              get_bufnrs = function()
+                local buf = vim.api.nvim_get_current_buf()
+                local byte_size = vim.api.nvim_buf_get_offset(buf, vim.api.nvim_buf_line_count(buf))
+                if byte_size > 1024 * 1024 then -- 1 Megabyte max
+                  return {}
+                end
+                return { buf }
+              end,
+            },
+          },
+        }
+      ),
 
       mapping = {
         ['<C-u>'] = cmp.mapping(function(fallback)
@@ -158,14 +162,14 @@ return {
           else
             fallback()
           end
-        end, { 'i', 's' }),
+        end, { "i", "s" }),
         ['<S-Tab>'] = cmp.mapping(function(fallback)
           if luasnip.locally_jumpable(-1) then
             luasnip.jump(-1)
           else
             fallback()
           end
-        end, { 'i', 's' }),
+        end, { "i", "s" }),
 
         ['<C-k>'] = cmp.mapping(function(fallback)
           if cmp.visible() then
@@ -177,9 +181,7 @@ return {
       },
 
       snippet = {
-        expand = function(args)
-          luasnip.lsp_expand(args.body)
-        end,
+        expand = function(args) luasnip.lsp_expand(args.body) end,
       },
 
       completion = {
@@ -188,33 +190,28 @@ return {
 
       window = {
         completion = {
-          border = 'rounded',
+          border = "rounded",
         },
         documentation = {
-          border = 'rounded',
+          border = "rounded",
         },
       },
 
       view = {
-        entries = { name = 'custom', selection_order = 'near_cursor' },
+        entries = { name = "custom", selection_order = "near_cursor" },
       },
 
       formatting = {
         format = function(entry, vim_item)
           -- Kind icons
-          vim_item.kind = string.format('%s %s', MiniIcons.get('lsp', vim_item.kind), vim_item.kind) -- This concatenates the icons with the name of the item kind
+          vim_item.kind = string.format("%s %s", MiniIcons.get("lsp", vim_item.kind), vim_item.kind) -- This concatenates the icons with the name of the item kind
 
           local path = entry.completion_item.filterText
 
-          if path ~= nil and path ~= '' then
+          if path ~= nil and path ~= "" then
             vim_item.menu = path
           else
-            vim_item.menu = ({
-              nvim_lsp = '[L]',
-              luasnip = '[S]',
-              buffer = '[B]',
-              path = '[P]',
-            })[entry.source.name]
+            vim_item.menu = ({ nvim_lsp = "[L]", luasnip = "[S]", buffer = "[B]", path = "[P]" })[entry.source.name]
           end
 
           return vim_item
@@ -224,37 +221,38 @@ return {
       -- https://github.com/hrsh7th/nvim-cmp/pull/676#issuecomment-2736795535
       enabled = function()
         local disabled = false
-        disabled = disabled or (vim.api.nvim_get_option_value('buftype', { buf = 0 }) == 'prompt')
-        disabled = disabled or (vim.fn.reg_recording() ~= '')
-        disabled = disabled or (vim.fn.reg_executing() ~= '')
-        disabled = disabled or require('cmp.config.context').in_treesitter_capture('comment')
+        disabled = disabled or (vim.api.nvim_get_option_value("buftype", { buf = 0 }) == "prompt")
+        disabled = disabled or (vim.fn.reg_recording() ~= "")
+        disabled = disabled or (vim.fn.reg_executing() ~= "")
+        disabled = disabled or require("cmp.config.context").in_treesitter_capture("comment")
         return not disabled
       end,
     })
 
     -- To use git you need to install the plugin petertriho/cmp-git and uncomment lines below
     -- Set configuration for specific filetype.
-    cmp.setup.filetype('gitcommit', {
+    cmp.setup.filetype("gitcommit", {
       sources = cmp.config.sources({
-        { name = 'git' },
-      }, {
-        { name = 'buffer' },
-      }),
+        { name = "git" },
+      },
+        {
+          { name = "buffer" },
+        }),
     })
 
     -- Use buffer source for `/` and `?` (if you enabled `native_menu`, this won't work anymore).
-    cmp.setup.cmdline({ '/', '?' }, {
+    cmp.setup.cmdline({ "/", "?" }, {
       completion = {
         keyword_length = 2,
       },
       mapping = other_mapping,
       sources = {
-        { name = 'buffer' },
+        { name = "buffer" },
       },
     })
 
     -- Use cmdline & path source for ':' (if you enabled `native_menu`, this won't work anymore).
-    cmp.setup.cmdline(':', cmdline)
-    cmp.setup.filetype('vim', cmdline)
+    cmp.setup.cmdline(":", cmdline)
+    cmp.setup.filetype("vim", cmdline)
   end,
 }

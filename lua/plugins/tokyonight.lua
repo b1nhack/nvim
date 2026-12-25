@@ -1,5 +1,5 @@
 return {
-  'folke/tokyonight.nvim',
+  "folke/tokyonight.nvim",
   lazy = false,
   priority = 1000,
 
@@ -9,7 +9,5 @@ return {
     dim_inactive = true,
   },
 
-  init = function()
-    vim.cmd [[colorscheme tokyonight-night]]
-  end,
+  init = function() vim.cmd([[colorscheme tokyonight-night]]) end,
 }

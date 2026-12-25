@@ -1,17 +1,17 @@
 return {
-  'akinsho/bufferline.nvim',
-  version = '*',
-  event = 'VeryLazy',
+  "akinsho/bufferline.nvim",
+  version = "*",
+  event = "VeryLazy",
   keys = {
-    { '<Leader>bs', '<CMD>BufferLinePick<CR>' },
+    { "<Leader>bs", "<CMD>BufferLinePick<CR>" },
   },
 
   config = function()
     ---@module 'bufferline'
     ---@type bufferline.Config
-    require('bufferline').setup({
+    require("bufferline").setup({
       options = {
-        mode = 'tabs',
+        mode = "tabs",
         style_preset = 2,
         close_command = nil,
         right_mouse_command = nil,
@@ -19,7 +19,7 @@ return {
         middle_mouse_command = nil,
 
         custom_filter = function(buf_number, _)
-          if vim.bo[buf_number].filetype ~= 'oil' then
+          if vim.bo[buf_number].filetype ~= "oil" then
             return true
           end
           return false
@@ -35,7 +35,7 @@ return {
           enabled = false,
         },
         pick = {
-          alphabet = 'arstneiodhbkmluypfwgjqvcxzARSTNEIODHBKMLUYPFWGJQVCXZ1234567890',
+          alphabet = "arstneiodhbkmluypfwgjqvcxzARSTNEIODHBKMLUYPFWGJQVCXZ1234567890",
         },
       },
     })

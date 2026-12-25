@@ -1,13 +1,13 @@
 return {
-  'numToStr/Comment.nvim',
+  "numToStr/Comment.nvim",
   keys = {
-    'gcc',
-    'gbc',
-    { 'gc', mode = { 'n', 'x', 'o' } },
-    { 'gb', mode = { 'n', 'x' } },
-    'gcO',
-    'gco',
-    'gcI',
+    "gcc",
+    "gbc",
+    { "gc", mode = { "n", "x", "o" } },
+    { "gb", mode = { "n", "x" } },
+    "gcO",
+    "gco",
+    "gcI",
   },
 
   ---@module 'Comment'
@@ -15,7 +15,7 @@ return {
   opts = {
     extra = {
       ---Add comment at the end of line
-      eol = 'gcI',
+      eol = "gcI",
     },
   },
 }

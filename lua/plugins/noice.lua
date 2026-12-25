@@ -1,13 +1,13 @@
 return {
-  'folke/noice.nvim',
-  event = 'VeryLazy',
+  "folke/noice.nvim",
+  event = "VeryLazy",
   dependencies = {
     -- if you lazy-load any plugin below, make sure to add proper `module="..."` entries
-    'MunifTanjim/nui.nvim',
+    "MunifTanjim/nui.nvim",
     -- OPTIONAL:
     --   `nvim-notify` is only needed, if you want to use the notification view.
     --   If not available, we use `mini` as the fallback
-    'nvim-notify',
+    "nvim-notify",
   },
 
   ---@module 'noice'
@@ -24,28 +24,28 @@ return {
 
     routes = {
       {
-        view = 'mini',
-        filter = { event = 'msg_showmode' },
+        view = "mini",
+        filter = { event = "msg_showmode" },
       },
 
       {
         filter = {
-          event = 'msg_show',
+          event = "msg_show",
           any = {
-            { find = '%d+ lines, %d+ bytes written' },
-            { find = '; after #%d+' },
-            { find = '; before #%d+' },
+            { find = "%d+ lines, %d+ bytes written" },
+            { find = "; after #%d+" },
+            { find = "; before #%d+" },
           },
         },
-        view = 'mini',
+        view = "mini",
       },
 
       {
         filter = {
-          event = 'msg_show',
+          event = "msg_show",
           any = {
-            { find = 'E385: Search hit BOTTOM without match for: ' },
-            { find = 'E384: Search hit TOP without match for: ' },
+            { find = "E385: Search hit BOTTOM without match for: " },
+            { find = "E384: Search hit TOP without match for: " },
           },
         },
         skip = true,

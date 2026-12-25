@@ -1,6 +1,6 @@
 return {
-  'smjonas/inc-rename.nvim',
-  event = 'LspAttach',
+  "smjonas/inc-rename.nvim",
+  event = "LspAttach",
 
   ---@module 'inc_rename'
   ---@type inc_rename.UserConfig

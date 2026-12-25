@@ -1,14 +1,15 @@
 -- Bootstrap lazy.nvim
-local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
-  local lazyrepo = 'https://github.com/folke/lazy.nvim.git'
-  local out =
-    vim.fn.system({ 'git', 'clone', '--filter=blob:none', '--branch=stable', lazyrepo, lazypath })
+  local lazyrepo = "https://github.com/folke/lazy.nvim.git"
+  local out = vim.fn.system(
+    { "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath }
+  )
   if vim.v.shell_error ~= 0 then
     vim.api.nvim_echo({
-      { 'Failed to clone lazy.nvim:\n', 'ErrorMsg' },
-      { out, 'WarningMsg' },
-      { '\nPress any key to exit...' },
+      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+      { out, "WarningMsg" },
+      { "\nPress any key to exit..." },
     }, true, {})
     vim.fn.getchar()
     os.exit(1)
@@ -16,19 +17,19 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-local commands = require('lazy.view.config').commands
+local commands = require("lazy.view.config").commands
 commands.install = nil
 commands.restore.button = false
-commands.check.key_plugin = 'c'
-commands.check.key = 'C'
-commands.update.key_plugin = 'o'
-commands.update.key = 'O'
+commands.check.key_plugin = "c"
+commands.check.key = "C"
+commands.update.key_plugin = "o"
+commands.update.key = "O"
 
 -- Setup lazy.nvim
-require('lazy').setup({
+require("lazy").setup({
   spec = {
     -- import your plugins
-    { import = 'plugins' },
+    { import = "plugins" },
   },
   defaults = {
     lazy = true, -- should plugins be lazy-loaded?
@@ -66,16 +67,16 @@ require('lazy').setup({
     rtp = {
       disabled_plugins = {
         -- 'editorconfig',
-        'gzip',
-        'netrwPlugin',
-        'osc52',
-        'rplugin',
-        'shada',
-        'spellfile',
-        'tarPlugin',
-        'tohtml',
-        'tutor',
-        'zipPlugin',
+        "gzip",
+        "netrwPlugin",
+        "osc52",
+        "rplugin",
+        "shada",
+        "spellfile",
+        "tarPlugin",
+        "tohtml",
+        "tutor",
+        "zipPlugin",
         -- "man",
         -- "matchit",
         -- "matchparen",
@@ -84,4 +85,4 @@ require('lazy').setup({
   },
 })
 
-vim.keymap.set('n', '<Leader>l', '<CMD>Lazy<CR>')
+vim.keymap.set("n", "<Leader>l", "<CMD>Lazy<CR>")

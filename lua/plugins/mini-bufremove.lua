@@ -1,12 +1,10 @@
 return {
-  'echasnovski/mini.bufremove',
+  "echasnovski/mini.bufremove",
   version = false,
   keys = {
     {
-      '<Leader>bd',
-      function()
-        require('mini.bufremove').delete()
-      end,
+      "<Leader>bd",
+      function() require("mini.bufremove").delete() end,
     },
   },
   opts = {},

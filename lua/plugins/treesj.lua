@@ -1,8 +1,8 @@
 return {
-  'Wansmer/treesj',
+  "Wansmer/treesj",
   -- stylua: ignore
   keys = {
-    { 'J', function() require('treesj').toggle() end },
+    { "J", function() require("treesj").toggle() end },
   },
 
   opts = {

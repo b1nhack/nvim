@@ -1,10 +1,10 @@
 return {
-  'echasnovski/mini.icons',
+  "echasnovski/mini.icons",
   version = false,
-  event = 'VeryLazy',
+  event = "VeryLazy",
 
   config = function()
-    require('mini.icons').setup()
+    require("mini.icons").setup()
     MiniIcons.mock_nvim_web_devicons()
   end,
 }

@@ -1,7 +1,7 @@
 return {
   {
-    'folke/lazydev.nvim',
-    ft = 'lua', -- only load on lua files
+    "folke/lazydev.nvim",
+    ft = "lua", -- only load on lua files
 
     ---@module 'lazydev'
     ---@type lazydev.Config
@@ -9,18 +9,18 @@ return {
       library = {
         -- See the configuration section for more details
         -- Load luvit types when the `vim.uv` word is found
-        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
-        { path = 'wezterm-types', mods = { 'wezterm' } },
-        'mini.icons',
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+        { path = "wezterm-types", mods = { "wezterm" } },
+        "mini.icons",
       },
     },
   },
   { -- optional cmp completion source for require statements and module annotations
-    'nvim-cmp',
+    "nvim-cmp",
     opts = function(_, opts)
       opts.sources = opts.sources or {}
       table.insert(opts.sources, {
-        name = 'lazydev',
+        name = "lazydev",
         group_index = 0, -- set group index to 0 to skip loading LuaLS completions
       })
     end,

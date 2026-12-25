@@ -1,4 +1,1 @@
-return {
-  'neomutt/neomutt.vim',
-  ft = 'neomuttrc',
-}
+return { "neomutt/neomutt.vim", ft = "neomuttrc" }
