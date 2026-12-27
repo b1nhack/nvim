@@ -139,9 +139,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- https://github.com/mhinz/vim-galore?tab=readme-ov-file#saner-ctrl-l
-vim.keymap.set({ "n", "x" }, "<C-l>", "<CMD>nohlsearch<CR><C-l>")
-
 -- Command-line editing
 vim.keymap.set("c", "<C-v>", "<C-f>")
 
