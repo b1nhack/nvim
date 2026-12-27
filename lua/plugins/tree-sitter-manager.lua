@@ -19,6 +19,7 @@ return {
         "json",
         "make",
         "nix",
+        "nu",
         "python",
         "regex",
         "rust",
