@@ -7,7 +7,6 @@ return {
     ensure_installed = {
       -- LSP
       "clangd",
-      "python-lsp-server",
 
       -- Formatter
       "black",
