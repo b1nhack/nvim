@@ -12,7 +12,7 @@ return {
   opts = {
     options = {
       theme = "tokyonight",
-      component_separators = { left = "", right = "" },
+      component_separators = { left = "", right = "" },
       section_separators = { left = "", right = "" },
       always_show_tabline = false,
       globalstatus = true,
