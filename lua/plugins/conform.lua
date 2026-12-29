@@ -66,7 +66,6 @@ return {
       jsonc = { "prettier" },
       lua = { "luafmt" },
       nu = { "nufmt" },
-      python = { "black" },
       rust = { "rustfmt" },
       sh = { "shfmt" },
       zsh = { "shfmt" },

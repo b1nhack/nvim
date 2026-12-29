@@ -9,7 +9,6 @@ return {
       "clangd",
 
       -- Formatter
-      "black",
       "clang-format",
       "prettier",
       "shfmt",
