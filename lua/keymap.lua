@@ -71,8 +71,8 @@ vim.keymap.set("x", "Y", '"+y')
 vim.keymap.set("n", "<", "<<")
 vim.keymap.set("n", ">", ">>")
 
--- Repeating commands
-vim.keymap.set("n", "@", "Q")
+-- Multicursor
+vim.keymap.set({ "n", "x" }, "A", "Q")
 
 -- Undo/Redo commands
 vim.keymap.set("n", "l", "u")
