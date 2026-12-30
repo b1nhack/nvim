@@ -63,7 +63,7 @@ return {
         end, opts
         )
 
-        if client.server_capabilities.inlayHintProvider then
+        if client:supports_method("textDocument/inlayHint", bufnr) then
           vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
         end
       end,
@@ -75,18 +75,30 @@ return {
         local opts = { buffer = bufnr }
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
-        if client == nil then
+        if client == nil or not client.initialized then
           return
         end
 
-        vim.bo[bufnr].tagfunc = nil
+        local has_remaining_client = false
+        local has_remaining_inlay_hints = false
+        -- LspDetach fires before the departing client is removed from the buffer.
+        for _, attached_client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
+          if attached_client.id ~= client.id then
+            has_remaining_client = true
+            has_remaining_inlay_hints = has_remaining_inlay_hints
+              or attached_client:supports_method("textDocument/inlayHint", bufnr)
+          end
+        end
 
-        vim.keymap.del("n", "j", opts)
-        vim.keymap.del("n", "<C-CR>", opts)
-        vim.keymap.del("n", "<Leader>rn", opts)
-        vim.keymap.del("n", "<Leader>e", opts)
+        if not has_remaining_client then
+          vim.bo[bufnr].tagfunc = nil
+          vim.keymap.del("n", "j", opts)
+          vim.keymap.del("n", "<C-CR>", opts)
+          vim.keymap.del("n", "<Leader>rn", opts)
+          vim.keymap.del("n", "<Leader>e", opts)
+        end
 
-        if client.server_capabilities.inlayHintProvider then
+        if not has_remaining_inlay_hints and client:supports_method("textDocument/inlayHint", bufnr) then
           vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
         end
       end,
