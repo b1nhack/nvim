@@ -19,7 +19,7 @@ vim.keymap.set({ "n", "v", "o", "i", "c", "l", "t" }, "<C-6>", "<C-6>")
 vim.keymap.set({ "n", "v", "o", "i", "c", "l", "t" }, "<C-_>", "<C-_>")
 vim.keymap.set({ "n", "v", "o", "i", "c", "l", "t" }, "<C-/>", "<C-/>")
 
--- disable mouse
+-- disable arrow keys
 vim.keymap.set({ "", "i" }, "<Up>", "<nop>")
 vim.keymap.set({ "", "i" }, "<Down>", "<nop>")
 vim.keymap.set({ "", "i" }, "<Left>", "<nop>")
