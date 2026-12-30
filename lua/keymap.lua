@@ -82,11 +82,9 @@ vim.keymap.set("x", "L", "<CMD>redo<CR>")
 
 -- Multi-window commands
 vim.keymap.set({ "n", "x" }, "w", "<Nop>")
-vim.keymap.set({ "n", "x" }, "wu", "<CMD>set nosplitbelow<CR><CMD>split<CR><CMD>set splitbelow<CR>")
+vim.keymap.set({ "n", "x" }, "wu", "<CMD>aboveleft split<CR>")
 vim.keymap.set({ "n", "x" }, "we", "<CMD>split<CR>")
-vim.keymap.set(
-  { "n", "x" }, "wn", "<CMD>set nosplitright<CR><CMD>vsplit<CR><CMD>set splitright<CR>"
-)
+vim.keymap.set({ "n", "x" }, "wn", "<CMD>leftabove vsplit<CR>")
 vim.keymap.set({ "n", "x" }, "wi", "<CMD>vsplit<CR>")
 
 vim.keymap.set({ "n", "x" }, "Q", "<CMD>q<CR>")
