@@ -74,7 +74,6 @@ return {
     -- Set default options
     default_format_opts = {
       lsp_format = "fallback",
-      undojoin = true,
     },
 
     -- Set up format-on-save
@@ -89,7 +88,7 @@ return {
       if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
         return
       end
-      return { timeout_ms = 1000, lsp_format = "fallback" }
+      return { timeout_ms = 1000 }
     end,
   },
 }
